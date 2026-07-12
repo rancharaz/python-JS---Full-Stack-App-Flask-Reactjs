@@ -1,5 +1,5 @@
 from flask import Blueprint
-from controllers.contact_controller import get_contacts, create_contacts, update_contact
+from controllers.contact_controller import get_contacts, create_contacts, update_contact, delete_contact
 
 contact_routes = Blueprint("contact_routes", __name__)
 
@@ -15,3 +15,7 @@ def create_contacts():
 @contact_routes.route("/update_contact/<int:user_id>", methods =["PATCH"])
 def update_contacts():
     return update_contact()
+
+@contact_routes.route("/delete_contact/<int:user_id>", methods=["DELETE"])
+def delete_contacts():
+    return delete_contact()
