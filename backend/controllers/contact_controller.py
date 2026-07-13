@@ -11,14 +11,18 @@ def get_contacts():
     })
     
 #create contacts
-def create_contacts(): 
-    first_name = request.json.get("firstName")
-    middle_name = request.json.get("middleName")
-    last_name = request.json.get("lastName")
-    gender = request.json.get("gender")
-    email = request.json.get("email")
-    phone_number = request.json.get("phoneNumber")
-    address = request.json.get("address")
+def create_contacts():
+
+    data = request.json
+
+    first_name = data.get("firstName")
+    middle_name = data.get("middleName")
+    last_name = data.get("lastName")
+    gender = data.get("gender")
+    email = data.get("email")
+    phone_number = data.get("phoneNumber")
+    address = data.get("address")
+
 
     if not all([
         first_name,
@@ -29,8 +33,11 @@ def create_contacts():
         phone_number,
         address
     ]):
-        return jsonify({"error": "All fields are required."}), 400
-    
+        return jsonify({
+            "error": "All fields are required."
+        }), 400
+
+
     new_contact = Contact(
         first_name=first_name,
         middle_name=middle_name,
@@ -40,13 +47,20 @@ def create_contacts():
         phone_number=phone_number,
         address=address
     )
+
+
     try:
         db.session.add(new_contact)
         db.session.commit()
-    except Exception as e: 
-        return jsonify({"message" : str(e)}), 400
-    return jsonify({"message" : "User created"}), 201
 
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({
+            "message": str(e)
+        }), 400
+
+
+    return jsonify(new_contact.to_json()), 201
 
 def update_contact(user_id):
     contact = Contact.query.get(user_id)

@@ -1,6 +1,7 @@
 from config import db
 
 class Contact(db.Model):
+    __tablename__ = "contacts"
     id = db.Column(db.Integer, primary_key=True)
     first_name = db.Column(db.String(80), unique=False, nullable=False)
     middle_name = db.Column(db.String(80), unique=False, nullable=False)

@@ -9,7 +9,7 @@ def contacts():
     return get_contacts()
 
 @contact_routes.route("/create_contact", methods=["POST"])
-def create_contacts():
+def create_contact_route():
     return create_contacts()
 
 @contact_routes.route("/update_contact/<int:user_id>", methods =["PATCH"])

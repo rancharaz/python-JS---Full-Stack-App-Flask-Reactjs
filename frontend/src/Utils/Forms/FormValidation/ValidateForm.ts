@@ -1,6 +1,6 @@
-import type { FormData, FormErrors } from "../../Types/FormTypes";
+import type { ContactFormData, FormErrors } from "../../Types/FormTypes";
 
-export const validateForm = (formData: FormData): FormErrors => {
+export const validateForm = (formData: ContactFormData): FormErrors => {
   const tempErrors: FormErrors = {};
 
   if (!formData.firstName.trim()) {
